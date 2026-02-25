@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Session - Cricket AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .camera-preview {
+            flex: 4;
+            background: #111;
+            position: relative;
+            border-radius: 0 0 24px 24px;
+            overflow: hidden;
+        }
+
+        .feed-container {
+            flex: 5;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tracking-box {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 220px;
+            height: 140px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .crosshair-h {
+            width: 40px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .crosshair-v {
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" style="padding: 0;">
+        <div class="camera-preview">
+            <div class="header" style="position: absolute; top:0; z-index: 10; padding: 20px;">
+                <div>
+                    <div style="font-weight: 700; font-size: 18px;">Net Session</div>
+                    <div style="font-size: 10px; color: rgba(255,255,255,0.6); letter-spacing: 1px;">#42 LIVE ANALYTICS
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <div class="badge-stable"
+                        style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1);">AUTO
+                        RECORDING</div>
+                    <div style="width: 24px; text-align: right;">⚙</div>
+                </div>
+            </div>
+
+            <div class="tracking-box">
+                <div class="crosshair">
+                    <div class="crosshair-h"></div>
+                    <div class="crosshair-v"></div>
+                </div>
+            </div>
+
+            <div
+                style="position: absolute; bottom: 20px; width: 100%; display: flex; justify-content: center; gap: 40px;">
+                <div style="text-align: center;">
+                    <div class="tag-label" style="opacity: 0.5;">Away</div>
+                    <div style="height: 10px; width: 60px; border-bottom: 2px solid white; opacity: 0.3;"></div>
+                </div>
+                <div style="text-align: center;">
+                    <div class="tag-label" style="opacity: 0.5;">Length</div>
+                    <div style="height: 10px; width: 60px; border-bottom: 2px solid white; opacity: 0.3;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="feed-container">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                <div style="font-weight: 700;">Recent Deliveries</div>
+                <div style="color: rgba(255,255,255,0.4); font-size: 12px;">Session 12</div>
+            </div>
+
+            <div style="flex: 1; overflow-y: auto;">
+                <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div class="tag-label">Ball 12</div>
+                        <div class="stat-value">138.4 <span style="font-size: 14px;">kph</span></div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="tag-label">Inswing</div>
+                        <div style="font-weight: 600; font-size: 13px;">Yorker</div>
+                    </div>
+                </div>
+                <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div class="tag-label">Ball 11</div>
+                        <div class="stat-value">141.2 <span style="font-size: 14px;">kph</span></div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="tag-label">Straight</div>
+                        <div style="font-weight: 600; font-size: 13px;">Full</div>
+                    </div>
+                </div>
+                <div class="card"
+                    style="display: flex; justify-content: space-between; align-items: center; opacity: 0.6;">
+                    <div>
+                        <div class="tag-label">Ball 10</div>
+                        <div class="stat-value">139.8 <span style="font-size: 14px;">kph</span></div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="tag-label">Outswing</div>
+                        <div style="font-weight: 600; font-size: 13px;">Full</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin: 16px 0;">
+                <div class="card" style="flex: 1; margin: 0; padding: 12px; text-align: center;">
+                    <div class="tag-label" style="opacity: 0.4;">Avg Speed</div>
+                    <div style="font-weight: 700; font-size: 16px; margin-top: 4px;">139.6</div>
+                </div>
+                <div class="card" style="flex: 1; margin: 0; padding: 12px; text-align: center;">
+                    <div class="tag-label" style="opacity: 0.4;">Accuracy</div>
+                    <div style="font-weight: 700; font-size: 16px; margin-top: 4px;">84%</div>
+                </div>
+            </div>
+
+            <button class="btn-outline" onclick="location.href='analytics.html'">
+                <span style="font-size: 18px;">●</span> END SESSION
+            </button>
+            <div
+                style="text-align: center; margin-top: 12px; color: var(--text-secondary); font-size: 9px; font-weight: 700; letter-spacing: 0.5px;">
+                HANDS-FREE ACTIVE - WAITING FOR NEXT BALL
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket AI - Login Preview</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="spacer"></div>
+        <h1>Cricket AI</h1>
+        <p class="tagline">Professional-grade analytics for every delivery.</p>
+        <div class="spacer"></div>
+        <div class="form">
+            <input type="email" placeholder="Email" class="input">
+            <input type="password" placeholder="Password" class="input">
+            <button id="btn-signin" class="btn-signin">Sign In</button>
+            <button id="btn-signup" class="btn-signup">Don't have an account? Sign Up</button>
+            <button id="id-btn-skip" class="btn-skip">Skip Sign In</button>
+        </div>
+        <script>
+            document.getElementById('id-btn-skip').addEventListener('click', () => {
+                location.href = 'calibration.html';
+            });
+            document.getElementById('btn-signin').addEventListener('click', () => {
+                location.href = 'calibration.html';
+            });
+        </script>
+        <div class="spacer"></div>
+    </div>
+</body>
+
+</html>

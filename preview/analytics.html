@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Analytics - Cricket AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .pitch-container {
+            height: 400px;
+            background: #161618;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .pitch-lane {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .pitch-line {
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .ball-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 12px var(--success);
+            border: 2px solid white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header" style="margin-bottom: 20px;">
+            <div style="width: 24px;" onclick="history.back()">←</div>
+            <div class="header-title">Monochrome Session Analytics</div>
+            <div style="width: 24px;">🔗</div>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+            <div class="card" style="flex: 1; margin: 0; text-align: center;">
+                <div class="tag-label">Avg Speed</div>
+                <div style="margin-top: 8px;"><span class="stat-value">132</span><span class="stat-unit">km/h</span>
+                </div>
+            </div>
+            <div class="card" style="flex: 1; margin: 0; text-align: center;">
+                <div class="tag-label">Max Speed</div>
+                <div style="margin-top: 8px;"><span class="stat-value">144</span><span class="stat-unit">km/h</span>
+                </div>
+            </div>
+            <div class="card" style="flex: 1; margin: 0; text-align: center;">
+                <div class="tag-label">Total Swing</div>
+                <div style="margin-top: 8px;"><span class="stat-value">2.4</span><span class="stat-unit">°</span></div>
+            </div>
+        </div>
+
+        <div class="tab-bar">
+            <div class="tab-item active">Pitch Map</div>
+            <div class="tab-item">3D Trajectory</div>
+            <div class="tab-item">Heatmap</div>
+        </div>
+
+        <div class="pitch-container">
+            <div class="pitch-lane"></div>
+            <div class="pitch-line" style="top: 10%;"></div>
+            <div class="pitch-line" style="top: 90%;"></div>
+
+            <!-- Randomized dots from design -->
+            <div class="ball-dot" style="top: 35%; left: 52%; background: white; box-shadow: 0 0 20px white;"></div>
+            <div class="ball-dot" style="top: 45%; left: 35%; opacity: 0.5;"></div>
+            <div class="ball-dot" style="top: 60%; left: 65%; opacity: 0.5;"></div>
+            <div class="ball-dot" style="top: 25%; left: 45%; opacity: 0.5;"></div>
+
+            <div style="position: absolute; bottom: 12px; left: 12px;">
+                <div style="font-size: 8px; color: rgba(255,255,255,0.2); font-weight: 700;">VISUALIZATION</div>
+                <div style="font-size: 10px; color: rgba(255,255,255,0.4); font-weight: 700;">3D IMPACT ANALYSIS</div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+            <div style="font-weight: 700;">Recent Deliveries</div>
+            <div
+                style="background: var(--bg-secondary); padding: 4px 10px; border-radius: 6px; font-size: 10px; color: rgba(255,255,255,0.4); font-weight: 700;">
+                24 TOTAL</div>
+        </div>
+
+        <div class="card" style="display: flex; align-items: center; gap: 16px;">
+            <div style="text-align: center;">
+                <div class="tag-label" style="opacity: 0.5;">Ball</div>
+                <div style="font-weight: 700;">23</div>
+            </div>
+            <div style="flex: 1;">
+                <div style="font-weight: 700; font-size: 16px;">142.5 km/h</div>
+                <div style="color: var(--text-secondary); font-size: 12px;">Outswing - Good Length</div>
+            </div>
+            <div style="text-align: right;">
+                <div style="color: var(--success); font-weight: 700;">+1.2°</div>
+                <div style="color: var(--text-secondary); font-size: 10px;">→</div>
+            </div>
+        </div>
+
+        <div class="card" style="display: flex; align-items: center; gap: 16px;">
+            <div style="text-align: center;">
+                <div class="tag-label" style="opacity: 0.5;">Ball</div>
+                <div style="font-weight: 700;">22</div>
+            </div>
+            <div style="flex: 1;">
+                <div style="font-weight: 700; font-size: 16px;">138.2 km/h</div>
+                <div style="color: var(--text-secondary); font-size: 12px;">In-cutter - Short</div>
+            </div>
+            <div style="text-align: right;">
+                <div style="color: var(--destructive); font-weight: 700;">-0.4°</div>
+                <div style="color: var(--text-secondary); font-size: 10px;">→</div>
+            </div>
+        </div>
+
+        <button class="btn-primary" style="margin: 24px 0 60px 0;" onclick="location.href='calibration.html'">
+            <span style="font-size: 20px;">+</span> START NEW SESSION
+        </button>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item">🏠 HOME</div>
+        <div class="nav-item active">📊 ANALYTICS</div>
+        <div class="nav-item">🎥 LIVE</div>
+        <div class="nav-item">👤 PROFILE</div>
+    </div>
+</body>
+
+</html>
